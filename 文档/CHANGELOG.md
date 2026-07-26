@@ -50,6 +50,52 @@
 
 # 项目日志
 
+## 2026-07-27 00:26 — 新增固定品牌片头 BrandIntro
+
+### 完成
+
+- 新增独立 `BrandIntro` Composition，不修改原有 `QuestionIntro` 的主体实现。
+- 实现 10 秒、1920×1080、30 FPS 的固定品牌片头：黑场唤醒、空间化问题场、密度提升、镜头前掠过、中心收束、固定品牌短句和本期主题结尾。
+- 使用程序化 SVG 射线、碎片、景深、模糊、遮罩、缩放和轻旋转建立黑底空间感，无外部图片依赖。
+- 将固定品牌短句、主题和问题/关键词列表集中到 `brand-intro/content.ts`，将关键时间节点集中到 `brand-intro/timing.ts`。
+- 增加 `npm run render:brand` 导出命令，生成 `renders/brand-intro.mp4`。
+- 更新 README，并将新品牌片头写入当前 TASK，保留上一轮 MVP 任务作为历史完成记录。
+
+### 涉及文件
+
+- `package.json`
+- `README.md`
+- `src/Root.tsx`
+- `src/compositions/brand-intro/BrandIntro.tsx`
+- `src/compositions/brand-intro/content.ts`
+- `src/compositions/brand-intro/timing.ts`
+- `src/compositions/brand-intro/styles.ts`
+- `src/compositions/brand-intro/components/BrandAtmosphere.tsx`
+- `src/compositions/brand-intro/components/BrandFragment.tsx`
+- `src/compositions/brand-intro/components/BrandField.tsx`
+- `src/compositions/brand-intro/components/BrandAnchor.tsx`
+- `src/compositions/brand-intro/components/BrandTitle.tsx`
+- `renders/brand-intro.mp4`
+- `文档/TASK.md`
+- `文档/CHANGELOG.md`
+
+### 验证
+
+- `npm run typecheck` 通过。
+- `npx remotion compositions` 成功列出 `BrandIntro`：1920×1080、30 FPS、300 帧/10 秒；原有 `QuestionIntro` 仍可用。
+- Remotion Studio 已启动并检查 0、20、60、130、180、215、245、260、280、299 帧，覆盖唤醒、问题场、密度、收束、品牌和主题阶段。
+- Studio 完整播放检查已执行，浏览器控制台和页面错误检查无输出。
+- `npm run render:brand` 成功导出 MP4，无致命错误。
+- `ffprobe` 核对导出视频为 H.264、1920×1080、30 FPS、300 帧、10 秒。
+- `ffplay -autoexit -nodisp` 完成实际播放，`ffmpeg -f null -` 全量解码无错误。
+- 已抽取导出文件的 0 秒、2 秒、6 秒、8.3 秒和 9.5 秒画面，与 Studio 检查结果一致。
+
+### 遗留
+
+- 当前版本为无声品牌片头，没有正式音乐或音效。
+- 中文字体使用本机字体回退，跨机器渲染时建议补充并固定本地字体文件。
+- 当前本期主题仍为示例标题，需要每期在 `brand-intro/content.ts` 中替换。
+
 ## 2026-07-26 18:11 — 完成 Remotion MVP 与 QuestionIntro 片头
 
 ### 完成

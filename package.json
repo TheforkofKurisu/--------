@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "remotion studio",
     "typecheck": "tsc --noEmit",
-    "render:intro": "remotion render QuestionIntro renders/question-intro.mp4 --overwrite"
+    "render:intro": "remotion render QuestionIntro renders/question-intro.mp4 --overwrite",
+    "render:brand": "remotion render BrandIntro renders/brand-intro.mp4 --overwrite"
   },
   "dependencies": {
     "@remotion/cli": "4.0.499",
